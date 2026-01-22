@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/img/logo/owlix-light.png"
+    />
+    <title>Owlix - Dashbard</title>
+    <link
+      rel="stylesheet"
+      href="../../assets/fontawesome-free-7.0.1-web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/trix@2.0.8/dist/trix.css" />
+    <script src="https://unpkg.com/trix@2.0.8/dist/trix.umd.min.js"></script>
+
+    <script>
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      }
+
+      let current = localStorage.theme;
+      if (!current) {
+        current = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        localStorage.theme = current;
+      }
+
+      applyTheme(current);
+    </script>
+  </head>
+
+  <!-- Trix Editor Customization Styles -->
+  <style>
+    /* Light mode */
+    trix-toolbar .trix-dialog {
+      background-color: #ffffff !important; /* bg-white */
+      border: 1px solid #d1d5db !important; /* border-gray-300 */
+      border-radius: 1rem !important; /* rounded-2xl */
+      box-shadow: 0 4px 6px -1px rgba(191, 219, 254, 0.6),
+        0 2px 4px -2px rgba(191, 219, 254, 0.6) !important; /* shadow-md + blue-200 */
+    }
+
+    /* Dark mode */
+    .dark trix-toolbar .trix-dialog {
+      background-color: #1f2937 !important; /* bg-gray-800 */
+      border-color: #374151 !important; /* border-gray-700 */
+      box-shadow: 0 4px 6px -1px rgba(55, 65, 81, 0.8),
+        0 2px 4px -2px rgba(55, 65, 81, 0.8) !important; /* shadow-md + gray-700 */
+    }
+
+    /* Light mode */
+    trix-toolbar .trix-input--dialog {
+      background-color: #ffffff !important; /* bg-white */
+      border: 1px solid #d1d5db !important; /* border-gray-300 */
+      color: #111827 !important; /* text-gray-900 */
+    }
+
+    /* Dark mode */
+    .dark trix-toolbar .trix-input--dialog {
+      background-color: #1f2937 !important; /* bg-gray-800 */
+      border-color: #4b5563 !important; /* border-gray-600 */
+      color: #f3f4f6 !important; /* text-gray-100 */
+    }
+
+    /* Focus state */
+    trix-toolbar .trix-input--dialog:focus {
+      outline: none !important; /* focus:outline-none */
+      border-color: #bfdbfe !important; /* focus:border-blue-200 */
+      box-shadow: 0 0 0 1px rgba(191, 219, 254, 0.8) !important; /* focus:ring-1 + blue-200 */
+    }
+
+    trix-toolbar .trix-button--dialog {
+      color: #d1d5db !important;
+    }
+
+    .darktrix-toolbar .trix-button--dialog {
+      color: #f3f4f6 !important; /* text-gray-100 */
+    }
+
+    trix-editor[contenteditable] ul,
+    trix-editor[contenteditable] ol {
+      padding-left: 2em;
+      margin: 0 0 1em 0; /* jarak antar list */
+    }
+
+    trix-editor[contenteditable] ul {
+      list-style-type: disc;
+    }
+
+    trix-editor[contenteditable] ol {
+      list-style-type: decimal;
+    }
+
+    trix-toolbar .trix-button--icon-attach::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M10.5%2018V7.5c0-2.25%203-2.25%203%200V18c0%204.125-6%204.125-6%200V7.5c0-6.375%209-6.375%209%200V18%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%222%22%20stroke-miterlimit%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+      top: 8%;
+      bottom: 4%;
+    }
+
+    trix-toolbar .trix-button--icon-bold::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M6.522%2019.242a.5.5%200%200%201-.5-.5V5.35a.5.5%200%200%201%20.5-.5h5.783c1.347%200%202.46.345%203.24.982.783.64%201.216%201.562%201.216%202.683%200%201.13-.587%202.129-1.476%202.71a.35.35%200%200%200%20.049.613c1.259.56%202.101%201.742%202.101%203.22%200%201.282-.483%202.334-1.363%203.063-.876.726-2.132%201.12-3.66%201.12h-5.89ZM9.27%207.347v3.362h1.97c.766%200%201.347-.17%201.733-.464.38-.291.587-.716.587-1.27%200-.53-.183-.928-.513-1.198-.334-.273-.838-.43-1.505-.43H9.27Zm0%205.606v3.791h2.389c.832%200%201.448-.177%201.853-.497.399-.315.614-.786.614-1.423%200-.62-.22-1.077-.63-1.385-.418-.313-1.053-.486-1.905-.486H9.27Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-italic::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M9%205h6.5v2h-2.23l-2.31%2010H13v2H6v-2h2.461l2.306-10H9V5Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-link::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M18.948%205.258a4.337%204.337%200%200%200-6.108%200L11.217%206.87a.993.993%200%200%200%200%201.41c.392.39%201.027.39%201.418%200l1.623-1.613a2.323%202.323%200%200%201%203.271%200%202.29%202.29%200%200%201%200%203.251l-2.393%202.38a3.021%203.021%200%200%201-4.255%200l-.05-.049a1.007%201.007%200%200%200-1.418%200%20.993.993%200%200%200%200%201.41l.05.049a5.036%205.036%200%200%200%207.091%200l2.394-2.38a4.275%204.275%200%200%200%200-6.072Zm-13.683%2013.6a4.337%204.337%200%200%200%206.108%200l1.262-1.255a.993.993%200%200%200%200-1.41%201.007%201.007%200%200%200-1.418%200L9.954%2017.45a2.323%202.323%200%200%201-3.27%200%202.29%202.29%200%200%201%200-3.251l2.344-2.331a2.579%202.579%200%200%201%203.631%200c.392.39%201.027.39%201.419%200a.993.993%200%200%200%200-1.41%204.593%204.593%200%200%200-6.468%200l-2.345%202.33a4.275%204.275%200%200%200%200%206.072Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-strike::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M6%2014.986c.088%202.647%202.246%204.258%205.635%204.258%203.496%200%205.713-1.728%205.713-4.463%200-.275-.02-.536-.062-.781h-3.461c.398.293.573.654.573%201.123%200%201.035-1.074%201.787-2.646%201.787-1.563%200-2.773-.762-2.91-1.924H6ZM6.432%2010h3.763c-.632-.314-.914-.715-.914-1.273%200-1.045.977-1.739%202.432-1.739%201.475%200%202.52.723%202.617%201.914h2.764c-.05-2.548-2.11-4.238-5.39-4.238-3.145%200-5.392%201.719-5.392%204.316%200%20.363.04.703.12%201.02ZM4%2011a1%201%200%201%200%200%202h15a1%201%200%201%200%200-2H4Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-quote::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M4.581%208.471c.44-.5%201.056-.834%201.758-.995C8.074%207.17%209.201%207.822%2010%208.752c1.354%201.578%201.33%203.555.394%205.277-.941%201.731-2.788%203.163-4.988%203.56a.622.622%200%200%201-.653-.317c-.113-.205-.121-.49.16-.764.294-.286.567-.566.791-.835.222-.266.413-.54.524-.815.113-.28.156-.597.026-.908-.128-.303-.39-.524-.72-.69a3.02%203.02%200%200%201-1.674-2.7c0-.905.283-1.59.72-2.088Zm9.419%200c.44-.5%201.055-.834%201.758-.995%201.734-.306%202.862.346%203.66%201.276%201.355%201.578%201.33%203.555.395%205.277-.941%201.731-2.789%203.163-4.988%203.56a.622.622%200%200%201-.653-.317c-.113-.205-.122-.49.16-.764.294-.286.567-.566.791-.835.222-.266.412-.54.523-.815.114-.28.157-.597.026-.908-.127-.303-.39-.524-.72-.69a3.02%203.02%200%200%201-1.672-2.701c0-.905.283-1.59.72-2.088Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-heading-1::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M21.5%207.5v-3h-12v3H14v13h3v-13h4.5ZM9%2013.5h3.5v-3h-10v3H6v7h3v-7Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-code::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M3.293%2011.293a1%201%200%200%200%200%201.414l4%204a1%201%200%201%200%201.414-1.414L5.414%2012l3.293-3.293a1%201%200%200%200-1.414-1.414l-4%204Zm13.414%205.414%204-4a1%201%200%200%200%200-1.414l-4-4a1%201%200%201%200-1.414%201.414L18.586%2012l-3.293%203.293a1%201%200%200%200%201.414%201.414Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-bullet-list::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M5%207.5a1.5%201.5%200%201%200%200-3%201.5%201.5%200%200%200%200%203ZM8%206a1%201%200%200%201%201-1h11a1%201%200%201%201%200%202H9a1%201%200%200%201-1-1Zm1%205a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm0%206a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm-2.5-5a1.5%201.5%200%201%201-3%200%201.5%201.5%200%200%201%203%200ZM5%2019.5a1.5%201.5%200%201%200%200-3%201.5%201.5%200%200%200%200%203Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-number-list::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M3%204h2v4H4V5H3V4Zm5%202a1%201%200%200%201%201-1h11a1%201%200%201%201%200%202H9a1%201%200%200%201-1-1Zm1%205a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm0%206a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm-3.5-7H6v1l-1.5%202H6v1H3v-1l1.667-2H3v-1h2.5ZM3%2017v-1h3v4H3v-1h2v-.5H4v-1h1V17H3Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-undo::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M3%2014a1%201%200%200%200%201%201h6a1%201%200%201%200%200-2H6.257c2.247-2.764%205.151-3.668%207.579-3.264%202.589.432%204.739%202.356%205.174%205.405a1%201%200%200%200%201.98-.283c-.564-3.95-3.415-6.526-6.825-7.095C11.084%207.25%207.63%208.377%205%2011.39V8a1%201%200%200%200-2%200v6Zm2-1Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-redo::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M21%2014a1%201%200%200%201-1%201h-6a1%201%200%201%201%200-2h3.743c-2.247-2.764-5.151-3.668-7.579-3.264-2.589.432-4.739%202.356-5.174%205.405a1%201%200%200%201-1.98-.283c.564-3.95%203.415-6.526%206.826-7.095%203.08-.513%206.534.614%209.164%203.626V8a1%201%200%201%201%202%200v6Zm-2-1Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-decrease-nesting-level::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M5%206a1%201%200%200%201%201-1h12a1%201%200%201%201%200%202H6a1%201%200%200%201-1-1Zm4%205a1%201%200%201%200%200%202h9a1%201%200%201%200%200-2H9Zm-3%206a1%201%200%201%200%200%202h12a1%201%200%201%200%200-2H6Zm-3.707-5.707a1%201%200%200%200%200%201.414l2%202a1%201%200%201%200%201.414-1.414L4.414%2012l1.293-1.293a1%201%200%200%200-1.414-1.414l-2%202Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    trix-toolbar .trix-button--icon-increase-nesting-level::before {
+      background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M5%206a1%201%200%200%201%201-1h12a1%201%200%201%201%200%202H6a1%201%200%200%201-1-1Zm4%205a1%201%200%201%200%200%202h9a1%201%200%201%200%200-2H9Zm-3%206a1%201%200%201%200%200%202h12a1%201%200%201%200%200-2H6Zm-2.293-2.293%202-2a1%201%200%200%200%200-1.414l-2-2a1%201%200%201%200-1.414%201.414L3.586%2012l-1.293%201.293a1%201%200%201%200%201.414%201.414Z%22%20fill%3D%22%236b7280%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    /* --- DARK MODE OVERRIDES: #9ca3af --- */
+
+    @media (prefers-color-scheme: dark) {
+      trix-toolbar .trix-button--icon-attach::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M10.5%2018V7.5c0-2.25%203-2.25%203%200V18c0%204.125-6%204.125-6%200V7.5c0-6.375%209-6.375%209%200V18%22%20stroke%3D%22%239ca3af%22%20stroke-width%3D%222%22%20stroke-miterlimit%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-bold::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M6.522%2019.242a.5.5%200%200%201-.5-.5V5.35a.5.5%200%200%201%20.5-.5h5.783c1.347%200%202.46.345%203.24.982.783.64%201.216%201.562%201.216%202.683%200%201.13-.587%202.129-1.476%202.71a.35.35%200%200%200%20.049.613c1.259.56%202.101%201.742%202.101%203.22%200%201.282-.483%202.334-1.363%203.063-.876.726-2.132%201.12-3.66%201.12h-5.89ZM9.27%207.347v3.362h1.97c.766%200%201.347-.17%201.733-.464.38-.291.587-.716.587-1.27%200-.53-.183-.928-.513-1.198-.334-.273-.838-.43-1.505-.43H9.27Zm0%205.606v3.791h2.389c.832%200%201.448-.177%201.853-.497.399-.315.614-.786.614-1.423%200-.62-.22-1.077-.63-1.385-.418-.313-1.053-.486-1.905-.486H9.27Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-italic::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M9%205h6.5v2h-2.23l-2.31%2010H13v2H6v-2h2.461l2.306-10H9V5Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-link::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M18.948%205.258a4.337%204.337%200%200%200-6.108%200L11.217%206.87a.993.993%200%200%200%200%201.41c.392.39%201.027.39%201.418%200l1.623-1.613a2.323%202.323%200%200%201%203.271%200%202.29%202.29%200%200%201%200%203.251l-2.393%202.38a3.021%203.021%200%200%201-4.255%200l-.05-.049a1.007%201.007%200%200%200-1.418%200%20.993.993%200%200%200%200%201.41l.05.049a5.036%205.036%200%200%200%207.091%200l2.394-2.38a4.275%204.275%200%200%200%200-6.072Zm-13.683%2013.6a4.337%204.337%200%200%200%206.108%200l1.262-1.255a.993.993%200%200%200%200-1.41%201.007%201.007%200%200%200-1.418%200L9.954%2017.45a2.323%202.323%200%200%201-3.27%200%202.29%202.29%200%200%201%200-3.251l2.344-2.331a2.579%202.579%200%200%201%203.631%200c.392.39%201.027.39%201.419%200a.993.993%200%200%200%200-1.41%204.593%204.593%200%200%200-6.468%200l-2.345%202.33a4.275%204.275%200%200%200%200%206.072Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-strike::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M6%2014.986c.088%202.647%202.246%204.258%205.635%204.258%203.496%200%205.713-1.728%205.713-4.463%200-.275-.02-.536-.062-.781h-3.461c.398.293.573.654.573%201.123%200%201.035-1.074%201.787-2.646%201.787-1.563%200-2.773-.762-2.91-1.924H6ZM6.432%2010h3.763c-.632-.314-.914-.715-.914-1.273%200-1.045.977-1.739%202.432-1.739%201.475%200%202.52.723%202.617%201.914h2.764c-.05-2.548-2.11-4.238-5.39-4.238-3.145%200-5.392%201.719-5.392%204.316%200%20.363.04.703.12%201.02ZM4%2011a1%201%200%201%200%200%202h15a1%201%200%201%200%200-2H4Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-quote::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M4.581%208.471c.44-.5%201.056-.834%201.758-.995C8.074%207.17%209.201%207.822%2010%208.752c1.354%201.578%201.33%203.555.394%205.277-.941%201.731-2.788%203.163-4.988%203.56a.622.622%200%200%201-.653-.317c-.113-.205-.121-.49.16-.764.294-.286.567-.566.791-.835.222-.266.413-.54.524-.815.113-.28.156-.597.026-.908-.128-.303-.39-.524-.72-.69a3.02%203.02%200%200%201-1.674-2.7c0-.905.283-1.59.72-2.088Zm9.419%200c.44-.5%201.055-.834%201.758-.995%201.734-.306%202.862.346%203.66%201.276%201.355%201.578%201.33%203.555.395%205.277-.941%201.731-2.789%203.163-4.988%203.56a.622.622%200%200%201-.653-.317c-.113-.205-.122-.49.16-.764.294-.286.567-.566.791-.835.222-.266.412-.54.523-.815.114-.28.157-.597.026-.908-.127-.303-.39-.524-.72-.69a3.02%203.02%200%200%201-1.672-2.701c0-.905.283-1.59.72-2.088Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-heading-1::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M21.5%207.5v-3h-12v3H14v13h3v-13h4.5ZM9%2013.5h3.5v-3h-10v3H6v7h3v-7Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-code::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M3.293%2011.293a1%201%200%200%200%200%201.414l4%204a1%201%200%201%200%201.414-1.414L5.414%2012l3.293-3.293a1%201%200%200%200-1.414-1.414l-4%204Zm13.414%205.414%204-4a1%201%200%200%200%200-1.414l-4-4a1%201%200%201%200-1.414%201.414L18.586%2012l-3.293%203.293a1%201%200%200%200%201.414%201.414Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-bullet-list::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M5%207.5a1.5%201.5%200%201%200%200-3%201.5%201.5%200%200%200%200%203ZM8%206a1%201%200%200%201%201-1h11a1%201%200%201%201%200%202H9a1%201%200%200%201-1-1Zm1%205a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm0%206a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm-2.5-5a1.5%201.5%200%201%201-3%200%201.5%201.5%200%200%201%203%200ZM5%2019.5a1.5%201.5%200%201%200%200-3%201.5%201.5%200%200%200%200%203Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-number-list::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M3%204h2v4H4V5H3V4Zm5%202a1%201%200%200%201%201-1h11a1%201%200%201%201%200%202H9a1%201%200%200%201-1-1Zm1%205a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm0%206a1%201%200%201%200%200%202h11a1%201%200%201%200%200-2H9Zm-3.5-7H6v1l-1.5%202H6v1H3v-1l1.667-2H3v-1h2.5ZM3%2017v-1h3v4H3v-1h2v-.5H4v-1h1V17H3Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-undo::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M3%2014a1%201%200%200%200%201%201h6a1%201%200%201%200%200-2H6.257c2.247-2.764%205.151-3.668%207.579-3.264%202.589.432%204.739%202.356%205.174%205.405a1%201%200%200%200%201.98-.283c-.564-3.95-3.415-6.526-6.825-7.095C11.084%207.25%207.63%208.377%205%2011.39V8a1%201%200%200%200-2%200v6Zm2-1Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-redo::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M21%2014a1%201%200%200%201-1%201h-6a1%201%200%201%201%200-2h3.743c-2.247-2.764-5.151-3.668-7.579-3.264-2.589.432-4.739%202.356-5.174%205.405a1%201%200%200%201-1.98-.283c.564-3.95%203.415-6.526%206.826-7.095%203.08-.513%206.534.614%209.164%203.626V8a1%201%200%201%201%202%200v6Zm-2-1Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-decrease-nesting-level::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M5%206a1%201%200%200%201%201-1h12a1%201%200%201%201%200%202H6a1%201%200%200%201-1-1Zm4%205a1%201%200%201%200%200%202h9a1%201%200%201%200%200-2H9Zm-3%206a1%201%200%201%200%200%202h12a1%201%200%201%200%200-2H6Zm-3.707-5.707a1%201%200%200%200%200%201.414l2%202a1%201%200%201%200%201.414-1.414L4.414%2012l1.293-1.293a1%201%200%200%200-1.414-1.414l-2%202Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+
+      trix-toolbar .trix-button--icon-increase-nesting-level::before {
+        background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M5%206a1%201%200%200%201%201-1h12a1%201%200%201%201%200%202H6a1%201%200%200%201-1-1Zm4%205a1%201%200%201%200%200%202h9a1%201%200%201%200%200-2H9Zm-3%206a1%201%200%201%200%200%202h12a1%201%200%201%200%200-2H6Zm-2.293-2.293%202-2a1%201%200%200%200%200-1.414l-2-2a1%201%200%201%200-1.414%201.414L3.586%2012l-1.293%201.293a1%201%200%201%200%201.414%201.414Z%22%20fill%3D%22%239ca3af%22%2F%3E%3C%2Fsvg%3E");
+      }
+    }
+  </style>
+
+  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-50">
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-5 top-6 bottom-6 w-60 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl z-30 transform transition-transform duration-500 ease-in-out -translate-x-[120%] sm:translate-x-0"
+    >
+      <div class="flex items-center justify-between p-4">
+        <a href="#" class="flex items-center gap-1">
+          <img
+            src="../../assets/img/logo/owlix-dark.png"
+            class="w-7 hidden dark:block"
+            alt="Logo Dark"
+          />
+          <img
+            src="../../assets/img/logo/owlix-light.png"
+            class="w-7 dark:hidden block"
+            alt="Logo Light"
+          />
+          <span class="uppercase font-extrabold text-xl tracking-widest"
+            >WLIX</span
+          >
+        </a>
+        <button
+          id="buttonClose"
+          class="sm:hidden text-gray-400 hover:text-gray-w-2800 dark:hover:text-gray-300"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <hr class="border border-gray-300 dark:border-gray-700 mx-4" />
+
+      <nav
+        class="p-2 text-sm font-normal overflow-y-auto scrollbar-thin scrollbar-thumb-gray-500 scrollbar-track-transparent dark:scrollbar-thumb-gray-400 h-[calc(100%-120px)]"
+      >
+        <ul class="space-y-2">
+          <!-- Dashboard -->
+          <li>
+            <a
+              href="../dashboard.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-laptop text-sm"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Components -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-layer-group text-sm"></i>
+                <span>Components</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../components/accordian.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-circle-chevron-right text-sm"></i>
+                  <span>Accordian</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/alert.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-exclamation-triangle text-sm"></i>
+                  <span>Alert</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/badge.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-certificate text-sm"></i>
+                  <span>Badge</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/button.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-square text-sm"></i>
+                  <span>Button</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/card.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-clone text-sm"></i>
+                  <span>Card</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../components/dropdown.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-caret-square-down text-sm"></i>
+                  <span>Dropdown</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Forms -->
+          <li class="collapse-group expand">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-file-alt text-sm"></i>
+                <span>Forms</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="basic-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-pen text-sm"></i>
+                  <span>Basic Form</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="advanced-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg bg-blue-400 text-white dark:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-sliders-h text-sm"></i>
+                  <span>Advanced Form</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="validation-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-check-circle text-sm"></i>
+                  <span>Form Validation</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="wizard-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-magic text-sm"></i>
+                  <span>Form Wizard</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Layout -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-columns text-sm"></i>
+                <span>Layouts</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../layouts/navbar.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-bars text-sm"></i>
+                  <span>Navbar</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../layouts/sidebar.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-columns text-sm"></i>
+                  <span>Sidebar</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../layouts/footer.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-shoe-prints text-sm"></i>
+                  <span>Footer</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../layouts/grid.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-th text-sm"></i>
+                  <span>Grid System</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Tables -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-table text-sm"></i>
+                <span>Tables</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../tables/table-basic.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-th-list text-sm"></i>
+                  <span>Basic Table</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../tables/table-data.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-database text-sm"></i>
+                  <span>Data Table</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../tables/table-pagination.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-ellipsis-h text-sm"></i>
+                  <span>Pagination</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Utilities -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-tools text-sm"></i>
+                <span>Utilities</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../utilities/modal.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-window-restore text-sm"></i>
+                  <span>Modal</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../utilities/tabs.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-folder text-sm"></i>
+                  <span>Tabs</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../utilities/progress.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-spinner text-sm"></i>
+                  <span>Progress</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../utilities/toast.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-bell text-sm"></i>
+                  <span>Toast / Notification</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Pages -->
+          <li class="pt-3 ms-2">
+            <span
+              class="text-gray-500 dark:text-gray-400 text-xs font-semibold tracking-wide"
+            >
+              PAGES
+            </span>
+          </li>
+
+          <li>
+            <a
+              href="../auth/profile.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user text-sm"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/auth.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user-lock text-sm"></i>
+              <span>Auth</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/login.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-sign-in-alt text-sm"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/register.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user-plus text-sm"></i>
+              <span>Register</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/forgot-password.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-lock-open text-sm"></i>
+              <span>Forgot Password</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/reset-password.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-key text-sm"></i>
+              <span>Reset Password</span>
+            </a>
+          </li>
+
+          <!-- Error Pages -->
+          <li class="pt-3 ms-2">
+            <span
+              class="text-gray-500 dark:text-gray-400 text-xs font-semibold tracking-wide"
+            >
+              ERROR PAGES
+            </span>
+          </li>
+          <li>
+            <a
+              href="../error-404.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-exclamation-circle text-sm"></i>
+              <span>Error 404</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="sm:ml-64 p-6">
+      <!-- Navbar -->
+      <nav
+        class="flex-col md:flex-row bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl mb-6 p-3 flex justify-between"
+      >
+        <div>
+          <h6 class="text-gray-500 text-sm">Pages / Advanced Form</h6>
+          <h2 class="font-bold text-lg">Advanced Form</h2>
+        </div>
+
+        <div class="flex items-center gap-2 pt-4 md:pt-0">
+          <div class="relative me-4">
+            <i
+              class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+            ></i>
+
+            <input
+              type="text"
+              placeholder="Search..."
+              class="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+            />
+          </div>
+
+          <button id="fullscreen-btn" class="hover: dark:hover:text-gray-300">
+            <i id="fullscreen-btn-icon" class="fas fa-expand transition"></i>
+          </button>
+
+          <div class="relative inline-block text-left">
+            <button
+              data-dropdown-toggle="dropdown-notif"
+              class="hover:text-gray-600 dark:hover:text-gray-300"
+            >
+              <span class="fas fa-bell"></span>
+              <span
+                class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-semibold px-1 rounded-full border border-white dark:border-gray-800"
+              >
+                3
+              </span>
+            </button>
+            <div
+              id="dropdown-notif"
+              class="dropdown-menu hidden absolute right-0 w-64 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <div
+                class="px-4 py-2 border-b border-gray-200 dark:border-gray-700"
+              >
+                <h6
+                  class="text-sm font-semibold text-gray-700 dark:text-gray-200"
+                >
+                  Notifications
+                </h6>
+              </div>
+              <ul class="max-h-60 overflow-y-auto">
+                <li>
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <div class="font-semibold">Payment received</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                      NovaTech Ltd. paid invoice INV-20251001
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <div class="font-semibold">Pending payment</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                      Brightline Agency - invoice INV-20251002
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <div class="font-semibold">Invoice overdue</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                      Cloudify Systems - invoice INV-20251004
+                    </div>
+                  </a>
+                </li>
+              </ul>
+              <div
+                class="text-center border-t border-gray-200 dark:border-gray-700 py-2 text-sm"
+              >
+                <a
+                  href="#all"
+                  class="text-blue-600 dark:text-blue-400 hover:underline"
+                  >View all</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="relative inline-block text-left">
+            <button
+              data-dropdown-toggle="dropdown-profile"
+              class="hover:text-gray-600 dark:hover:text-gray-300"
+            >
+              <span class="fas fa-user"></span>
+            </button>
+            <ul
+              id="dropdown-profile"
+              class="dropdown-menu hidden absolute right-0 w-40 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <li>
+                <a
+                  href="#profile"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <i class="fas fa-user"></i> My Profile
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#settings"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <i class="fas fa-cog"></i> Settings
+                </a>
+              </li>
+              <li>
+                <form method="POST" action="/logout">
+                  <button
+                    type="submit"
+                    class="w-full text-left block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            id="toggleSidebar"
+            class="md:hidden hover: dark:hover:text-gray-300 transition"
+          >
+            <i id="toggleIcon" class="fa-solid fa-bars"></i>
+          </button>
+
+          <!-- Button -->
+          <label
+            for="theme-toggle"
+            class="relative w-9 h-5 bg-gray-800 dark:bg-white rounded-full p-2 cursor-pointer"
+          >
+            <i
+              id="theme-icon"
+              class="absolute top-0 left-0 text-sm text-white dark:text-gray-800 transition-transform duration-100 translate-x-0"
+            ></i>
+          </label>
+          <input type="checkinput" id="theme-toggle" class="sr-only" />
+        </div>
+      </nav>
+
+      <!-- Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+        <!-- Profile Form -->
+        <div
+          class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-6"
+        >
+          <p class="mb-8 text-base font-normal uppercase">Profile Form</p>
+          <form>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-5">
+                <div
+                  class="relative flex p-7 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-2xl items-center justify-center overflow-hidden"
+                >
+                  <!-- Background -->
+                  <div class="absolute top-0 w-full">
+                    <img
+                      id="preview-bg"
+                      src="../../assets/img/bg-profile.png"
+                      alt="bg-profile"
+                      class="w-full h-[13vh] object-cover brightness-75"
+                    />
+                  </div>
+
+                  <!-- Edit icon background -->
+                  <label
+                    class="absolute right-1 top-1 text-gray-500 dark:text-gray-400 fas fa-edit cursor-pointer"
+                    for="upload-bg"
+                  ></label>
+
+                  <!-- Profile photo -->
+                  <label
+                    id="uploadPreview"
+                    for="upload-photo"
+                    class="relative brightness-90 hover:brightness-100 cursor-pointer z-10"
+                  >
+                    <img
+                      id="preview-photo"
+                      src="../../assets/img/photo-profile-dark.png"
+                      alt="User"
+                      class="w-28 h-28 rounded-full object-cover"
+                    />
+
+                    <i
+                      id="iconPhoto"
+                      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden text-gray-500 dark:text-gray-400 fas fa-camera fa-2x z-30 transition duration-150 opacity-60"
+                    ></i>
+                  </label>
+
+                  <input
+                    type="file"
+                    id="upload-bg"
+                    accept="image/*"
+                    class="hidden"
+                  />
+
+                  <input
+                    type="file"
+                    id="upload-photo"
+                    accept="image/*"
+                    class="hidden"
+                  />
+                </div>
+                <div class="relative autofill-light dark:autofill-dark">
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    placeholder=" "
+                    class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                  />
+                  <label
+                    for="name"
+                    class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >
+                    Name
+                  </label>
+                </div>
+                <div class="relative autofill-light dark:autofill-dark">
+                  <input
+                    type="email"
+                    id="email1"
+                    required
+                    placeholder=" "
+                    class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                  />
+                  <label
+                    for="email1"
+                    class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >
+                    Email
+                  </label>
+                </div>
+              </div>
+              <div class="space-y-5">
+                <div class="space-y-3">
+                  <p class="text-sm text-gray-500 dark:text-gray-400">Gender</p>
+                  <div class="flex gap-5">
+                    <div class="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        id="male"
+                        name="gender"
+                        class="h-4 w-4 text-gray-500 dark:text-gray-600 focus:ring-gray-500 dark:focus:ring-gray-600"
+                      />
+                      <label
+                        for="male"
+                        class="text-gray-500 dark:text-gray-300"
+                      >
+                        Male
+                      </label>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        id="female"
+                        name="gender"
+                        class="h-4 w-4 text-gray-500 dark:text-gray-600 focus:ring-gray-500 dark:focus:ring-gray-600"
+                      />
+                      <label
+                        for="female"
+                        class="text-gray-700 dark:text-gray-300"
+                      >
+                        Female
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="relative autofill-light dark:autofill-dark">
+                  <input
+                    type="number"
+                    id="age"
+                    required
+                    placeholder=" "
+                    min="0"
+                    class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                  />
+                  <label
+                    for="age"
+                    class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >
+                    Age
+                  </label>
+                </div>
+
+                <div class="relative autofill-light dark:autofill-dark">
+                  <select
+                    id="status"
+                    required
+                    placeholder=" "
+                    class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                  >
+                    <option value="" disabled selected>Select status</option>
+                    <option value="Single">Single</option>
+                    <option value="Meried">Meried</option>
+                  </select>
+                  <label
+                    for="status"
+                    class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >
+                    Status
+                  </label>
+                </div>
+
+                <div class="relative autofill-light dark:autofill-dark">
+                  <textarea
+                    type="text"
+                    id="address"
+                    required
+                    placeholder=" "
+                    rows="3"
+                    class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                  ></textarea>
+                  <label
+                    for="address"
+                    class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >
+                    Address
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-5 mt-5">
+              <button
+                class="w-full px-3 py-2 text-sm font-semibold rounded-md border border-gray-500 text-gray-700 hover:bg-gray-600 hover:text-white dark:border-gray-400 dark:text-gray-300 dark:hover:bg-gray-500 dark:hover:text-white transition"
+              >
+                CANCEL
+              </button>
+              <button
+                class="w-full px-3 py-2 text-sm font-semibold rounded-md text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:text-blue-50 dark:hover:bg-blue-400 transition"
+              >
+                SAVE
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Product Form -->
+        <div
+          class="row-span-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-6"
+        >
+          <p class="mb-8 text-base font-normal uppercase">Product Form</p>
+
+          <form>
+            <label
+              id="uploadArea"
+              for="upload-photo-product"
+              class="relative brightness-100 hover:brightness-90 cursor-pointer flex p-5 mb-5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-2xl items-center justify-center overflow-hidden"
+            >
+              <div
+                class="flex flex-col items-center pb-6 my-6 pointer-events-none"
+              >
+                <i class="fas fa-cloud-upload-alt fa-4x mb-5"></i>
+
+                <p
+                  id="total-upload"
+                  class="text-sm mb-2 text-gray-700 dark:text-gray-300"
+                >
+                  No file selected
+                </p>
+
+                <p class="text-base mb-2 text-gray-900 dark:text-gray-100">
+                  Drag & drop files here or click to upload
+                </p>
+
+                <p class="text-sm italic text-gray-600 dark:text-gray-400">
+                  ( JPG, PNG, WEBP • Max 200 KB per file )
+                </p>
+              </div>
+            </label>
+            <input
+              type="file"
+              id="upload-photo-product"
+              accept="image/jpeg,jpg,image/png,image/webp"
+              multiple
+              class="hidden"
+            />
+
+            <!-- BASIC INFO -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+              <!-- Name -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <input
+                  type="text"
+                  id="name"
+                  required
+                  placeholder=" "
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                />
+                <label
+                  for="name"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >Name</label
+                >
+              </div>
+
+              <!-- SKU -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <input
+                  type="text"
+                  id="sku"
+                  required
+                  placeholder=" "
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                />
+                <label
+                  for="sku"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >SKU</label
+                >
+              </div>
+
+              <!-- Price -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <input
+                  type="number"
+                  id="price"
+                  required
+                  min="0"
+                  placeholder=" "
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                />
+                <label
+                  for="price"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >Price</label
+                >
+              </div>
+
+              <!-- Original Price -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <input
+                  type="number"
+                  id="original_price"
+                  min="0"
+                  placeholder=" "
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                />
+                <label
+                  for="original_price"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                >
+                  Original Price
+                </label>
+              </div>
+
+              <!-- brand -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <input
+                  type="text"
+                  id="brand"
+                  min="0"
+                  placeholder=" "
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                />
+                <label
+                  for="brand"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                >
+                  Brand
+                </label>
+              </div>
+
+              <!-- Category -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <select
+                  id="category_id"
+                  required
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                >
+                  <option value="" disabled selected>Select category</option>
+                  <option value="1">Electronics</option>
+                  <option value="2">Fashion</option>
+                  <option value="3">Food</option>
+                </select>
+                <label
+                  for="category_id"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                >
+                  Category
+                </label>
+              </div>
+
+              <!-- Stock -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <input
+                  type="number"
+                  id="stock"
+                  required
+                  min="0"
+                  placeholder=" "
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                />
+                <label
+                  for="stock"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >Stock</label
+                >
+              </div>
+
+              <!-- Status -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <select
+                  id="status"
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"
+                >
+                  <option value="active">Active</option>
+                  <option value="draft">Draft</option>
+                </select>
+                <label
+                  for="status"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >Status</label
+                >
+              </div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="relative autofill-light dark:autofill-dark mb-5">
+              <textarea
+                id="description"
+                required
+                rows="3"
+                placeholder=" "
+                class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+              ></textarea>
+              <label
+                for="description"
+                class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+              >
+                Description
+              </label>
+            </div>
+
+            <div class="flex gap-5 mt-5">
+              <button
+                class="w-full px-3 py-2 text-sm font-semibold rounded-md border border-gray-500 text-gray-700 hover:bg-gray-600 hover:text-white dark:border-gray-400 dark:text-gray-300 dark:hover:bg-gray-500 dark:hover:text-white transition"
+              >
+                CANCEL
+              </button>
+              <button
+                class="w-full px-3 py-2 text-sm font-semibold rounded-md text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:text-blue-50 dark:hover:bg-blue-400 transition"
+              >
+                SAVE
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search Form -->
+        <div
+          class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-6"
+        >
+          <p class="mb-8 text-base font-normal uppercase">Search Form</p>
+          <!-- Full Search -->
+          <div class="relative mb-5 autofill-light dark:autofill-dark">
+            <div class="flex">
+              <input
+                type="search"
+                id="search"
+                placeholder="Search..."
+                class="w-full h-10 px-3 text-sm leading-none rounded-l-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+              />
+
+              <button
+                class="h-10 px-4 text-sm leading-none rounded-r-lg bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 transition flex items-center justify-center"
+              >
+                <span class="fas fa-search"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Search -->
+          <div class="relative mb-5 autofill-light dark:autofill-dark">
+            <i
+              class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+            ></i>
+
+            <input
+              type="search"
+              placeholder="Search..."
+              class="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+            />
+          </div>
+
+          <!-- Toggle Search left -->
+          <div
+            id="searchWrapper"
+            class="relative mb-5 autofill-light dark:autofill-dark"
+          >
+            <button
+              id="searchToggle"
+              type="button"
+              aria-label="Toggle search"
+              class="absolute left-3 top-1/2 -translate-y-1/2 z-10 text-gray-400 dark:text-gray-500"
+            >
+              <i class="fas fa-search"></i>
+            </button>
+
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search..."
+              class="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200 transition-transform duration-300 ease-out scale-x-0 opacity-0 origin-left pointer-events-none"
+            />
+          </div>
+
+          <!-- Toggle Search Right -->
+          <div
+            id="searchWrapperRight"
+            class="relative mb-5 autofill-light dark:autofill-dark"
+          >
+            <button
+              id="searchToggleRight"
+              type="button"
+              aria-label="Toggle search"
+              class="absolute right-3 top-1/2 -translate-y-1/2 z-10 text-gray-400 dark:text-gray-500"
+            >
+              <i class="fas fa-search"></i>
+            </button>
+
+            <input
+              id="searchInputRight"
+              type="search"
+              placeholder="Search..."
+              class="w-full pr-10 pl-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200 transition-transform duration-300 ease-out scale-x-0 opacity-0 origin-right pointer-events-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Post Form -->
+      <div
+        class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-6"
+      >
+        <p class="mb-8 text-base font-normal uppercase">Post Form</p>
+        <form action="">
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start"
+          >
+            <div class="md:col-span-2 lg:col-span-2">
+              <!-- Title -->
+              <div class="relative mb-5 autofill-light dark:autofill-dark">
+                <input
+                  type="text"
+                  id="title"
+                  required
+                  placeholder=" "
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                />
+                <label
+                  for="title"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                  >Title</label
+                >
+              </div>
+              <!-- URL -->
+              <div
+                class="mb-5 autofill-light dark:autofill-dark flex items-center rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 focus-within:ring-1 focus-within:ring-blue-200 focus-within:border-blue-200"
+              >
+                <span
+                  id="url"
+                  class="pl-3 cursor-text select-none text-gray-500 dark:text-gray-400"
+                >
+                  https://domain.com/
+                </span>
+
+                <input
+                  id="url-slug"
+                  type="text"
+                  class="flex-1 pl-0 py-2 bg-transparent text-gray-900 dark:text-gray-100 focus:outline-none border-0 rounded-e-lg focus:ring-0"
+                />
+              </div>
+              <!-- Excerpt -->
+              <div class="relative mb-5 autofill-light dark:autofill-dark">
+                <textarea
+                  type="text"
+                  id="excerpt"
+                  required
+                  placeholder=" "
+                  rows="3"
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                ></textarea>
+                <label
+                  for="excerpt"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                >
+                  Excerpt
+                </label>
+              </div>
+              <div class="mb-5">
+                <input id="content" type="hidden" name="content" />
+                <trix-editor
+                  input="content"
+                  class="min-h-48 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                ></trix-editor>
+              </div>
+            </div>
+            <div class="space-y-5">
+              <label
+                for="thumbnail"
+                class="relative brightness-100 hover:brightness-90 cursor-pointer flex mb-5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-2xl items-center justify-center overflow-hidden"
+              >
+                <img
+                  id="thumbnailPreview"
+                  src="../../assets/img/default.png"
+                  class="w-full aspect-[19/10] object-cover"
+                  alt="image"
+                />
+                <i
+                  class="absolute right-2 top-3 text-gray-300 dark:text-gray-600 fas fa-edit"
+                ></i>
+              </label>
+              <input
+                type="file"
+                id="thumbnail"
+                accept="image/jpeg,jpg,image/png,image/webp"
+                multiple
+                class="hidden"
+              />
+              <!-- Category -->
+              <div class="relative autofill-light dark:autofill-dark">
+                <select
+                  id="category_id"
+                  required
+                  class="peer w-full py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+                >
+                  <option value="" disabled selected>Select category</option>
+                  <option value="1">Electronics</option>
+                  <option value="2">Fashion</option>
+                  <option value="3">Food</option>
+                </select>
+                <label
+                  for="category_id"
+                  class="absolute left-2 top-2 px-1 text-gray-500 dark:text-gray-400 transition-all pointer-events-none peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-focus:-top-3 peer-focus:text-sm peer-[&:not(:placeholder-shown)]:-top-3 peer-[&:not(:placeholder-shown)]:text-sm bg-white dark:bg-gray-800"
+                >
+                  Category
+                </label>
+              </div>
+              <div class="flex gap-5 mt-5">
+                <button
+                  class="w-full px-3 py-2 text-sm font-semibold rounded-md border border-gray-500 text-gray-700 hover:bg-gray-600 hover:text-white dark:border-gray-400 dark:text-gray-300 dark:hover:bg-gray-500 dark:hover:text-white transition"
+                >
+                  DRAFT
+                </button>
+                <button
+                  class="w-full px-3 py-2 text-sm font-semibold rounded-md text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:text-blue-50 dark:hover:bg-blue-400 transition"
+                >
+                  PUBLISH
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <footer
+        class="border-t border-gray-300 dark:border-gray-700 my-6 p-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <img
+            src="../../assets/img/logo/owlix-dark.png"
+            class="w-7 hidden dark:block"
+            alt="Logo Dark"
+          />
+          <img
+            src="../../assets/img/logo/owlix-light.png"
+            class="w-7 dark:hidden block"
+            alt="Logo Light"
+          />
+          <span class="text-gray-500 dark:text-gray-400">
+            © 2025 Owlix. All rights reserved.</span
+          >
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl text-red-500 fab fa-instagram"></span>
+          <span class="text-xl text-blue-700 fab fa-facebook"></span>
+          <span class="text-xl text-red-700 fab fa-youtube"></span>
+        </div>
+      </footer>
+    </main>
+
+    <button
+      id="back-to-top"
+      class="fixed z-50 bottom-5 right-4 flex items-center justify-center shadow-sm shadow-blue-200 dark:shadow-gray-700 w-7 h-8 rounded-lg bg-gray-700 text-white dark:bg-gray-300 border border-gray-500 dark:border-gray-900 dark:text-black hover:bg-gray-800 hover:dark:bg-gray-200 hover:-translate-y-0.5 transition transform duration-100 opacity-0 invisible"
+    >
+      <span class="fas fa-chevron-up"></span>
+    </button>
+
+    <!-- Slugify URL -->
+    <script>
+      const title = document.getElementById("title");
+      const url = document.getElementById("url");
+      const urlSlug = document.getElementById("url-slug");
+
+      const inactiveClasses = ["text-gray-500", "dark:text-gray-400"];
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .trim()
+          .replace(/[^\w\s-]/g, "")
+          .replace(/\s+/g, "-");
+      }
+
+      function syncUrlStyle() {
+        if (urlSlug.value.trim() === "") {
+          url.classList.add(...inactiveClasses);
+        } else {
+          url.classList.remove(...inactiveClasses);
+        }
+      }
+
+      // Title → auto generate slug
+      title.addEventListener("input", () => {
+        urlSlug.value = slugify(title.value);
+        syncUrlStyle();
+      });
+
+      // Klik URL → fokus ke input
+      url.addEventListener("click", () => {
+        urlSlug.focus();
+        syncUrlStyle();
+      });
+
+      // Slug diketik manual
+      urlSlug.addEventListener("input", syncUrlStyle);
+
+      // Saat blur
+      urlSlug.addEventListener("blur", syncUrlStyle);
+
+      // Inisialisasi awal
+      syncUrlStyle();
+    </script>
+
+    <!-- Search Toggle Right -->
+    <script>
+      const wrapperRight = document.getElementById("searchWrapperRight");
+      const toggleRight = document.getElementById("searchToggleRight");
+      const inputRight = document.getElementById("searchInputRight");
+
+      let openRight = false;
+
+      function openSearchRight() {
+        openRight = true;
+        inputRight.classList.remove(
+          "scale-x-0",
+          "opacity-0",
+          "pointer-events-none"
+        );
+        inputRight.focus();
+      }
+
+      function closeSearchRight() {
+        openRight = false;
+
+        // reverse dari animasi buka
+        inputRight.classList.add("scale-x-0");
+
+        // tunggu animasi selesai (HARUS sama dengan duration Tailwind)
+        setTimeout(() => {
+          inputRight.classList.add("pointer-events-none", "opacity-0");
+          inputRight.blur();
+        }, 100);
+      }
+
+      function submitSearchRight() {
+        const keyword = inputRight.value.trim();
+        if (!keyword) return;
+
+        console.log("SEARCH RIGHT:", keyword);
+      }
+
+      toggleRight.addEventListener("click", (e) => {
+        e.stopPropagation();
+        !openRight ? openSearchRight() : submitSearchRight();
+      });
+
+      inputRight.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitSearchRight();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (openRight && !wrapperRight.contains(e.target)) {
+          closeSearchRight();
+        }
+      });
+    </script>
+
+    <!-- Search Toggle Left -->
+    <script>
+      const wrapper = document.getElementById("searchWrapper");
+      const toggle = document.getElementById("searchToggle");
+      const input = document.getElementById("searchInput");
+
+      let open = false;
+
+      function openSearchLeft() {
+        open = true;
+        input.classList.remove("scale-x-0", "opacity-0", "pointer-events-none");
+        input.focus();
+      }
+
+      function closeSearchLeft() {
+        open = false;
+
+        // reverse dari animasi buka
+        input.classList.add("scale-x-0");
+
+        setTimeout(() => {
+          input.classList.add("pointer-events-none", "opacity-0");
+          input.blur();
+        }, 100);
+      }
+
+      function submitSearchLeft() {
+        const keyword = input.value.trim();
+        if (!keyword) return;
+
+        console.log("SEARCH LEFT:", keyword);
+      }
+
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        !open ? openSearchLeft() : submitSearchLeft();
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitSearchLeft();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (open && !wrapper.contains(e.target)) {
+          closeSearchLeft();
+        }
+      });
+    </script>
+
+    <!-- File Upload with Drag and Drop -->
+    <script>
+      const dropArea = document.getElementById("uploadArea");
+      const fileInput = document.getElementById("upload-photo-product");
+      const totalUpload = document.getElementById("total-upload");
+
+      const MAX_SIZE = 200 * 1024; // 200 KB
+      const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+      function handleFiles(files) {
+        const validFiles = [];
+
+        [...files].forEach((file) => {
+          if (!ALLOWED_TYPES.includes(file.type)) {
+            alert(`${file.name} format not allowed`);
+            return;
+          }
+
+          if (file.size > MAX_SIZE) {
+            alert(`${file.name} exceeds 200 KB`);
+            return;
+          }
+
+          validFiles.push(file);
+        });
+
+        if (validFiles.length > 0) {
+          totalUpload.textContent = `${validFiles.length} file(s) selected`;
+        } else {
+          totalUpload.textContent = "No valid file selected";
+        }
+      }
+
+      // Input change
+      fileInput.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+      });
+
+      // Drag events
+      dropArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropArea.classList.add("ring-2", "ring-blue-500");
+      });
+
+      dropArea.addEventListener("dragleave", () => {
+        dropArea.classList.remove("ring-2", "ring-blue-500");
+      });
+
+      dropArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropArea.classList.remove("ring-2", "ring-blue-500");
+
+        fileInput.files = e.dataTransfer.files;
+        handleFiles(e.dataTransfer.files);
+      });
+    </script>
+
+    <!-- Preview Image Upload -->
+    <script>
+      // Background preview
+      const uploadBg = document.getElementById("upload-bg");
+      const previewBg = document.getElementById("preview-bg");
+
+      uploadBg.addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          alert("File harus berupa gambar");
+          this.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          previewBg.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Photo profile preview
+      const uploadPhoto = document.getElementById("upload-photo");
+      const previewPhoto = document.getElementById("preview-photo");
+      const iconPhoto = document.getElementById("iconPhoto");
+
+      uploadPhoto.addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          this.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          previewPhoto.src = reader.result;
+          iconPhoto.classList.add("hidden");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Optional: tampilkan icon kamera saat hover
+      const uploadPreview = document.getElementById("uploadPreview");
+      uploadPreview.addEventListener("mouseenter", () => {
+        iconPhoto.classList.remove("hidden");
+      });
+
+      uploadPreview.addEventListener("mouseleave", () => {
+        iconPhoto.classList.add("hidden");
+      });
+    </script>
+
+    <!-- Preview Thumbnail Post -->
+    <script>
+      const thumbnailInput = document.getElementById("thumbnail");
+      const thumbnailPreview = document.getElementById("thumbnailPreview");
+
+      thumbnailInput.addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        // Validasi tipe file
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (!allowedTypes.includes(file.type)) {
+          this.value = "";
+          return;
+        }
+
+        // Preview image
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          thumbnailPreview.src = e.target.result;
+          thumbnailPreview.classList.remove("opacity-70");
+        };
+        reader.readAsDataURL(file);
+      });
+    </script>
+
+    <script src="../../assets/js/script.js"></script>
+  </body>
+</html>

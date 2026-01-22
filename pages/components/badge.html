@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/img/logo/owlix-light.png"
+    />
+    <title>Owlix - Dashbard</title>
+    <link
+      rel="stylesheet"
+      href="../../assets/fontawesome-free-7.0.1-web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <script>
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      }
+
+      let current = localStorage.theme;
+      if (!current) {
+        current = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        localStorage.theme = current;
+      }
+
+      applyTheme(current);
+    </script>
+  </head>
+
+  <body
+    class="bg-gray-50 dark:bg-gray-900 font-sans text-gray-900 dark:text-gray-50"
+  >
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-5 top-6 bottom-6 w-60 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl z-30 transform transition-transform duration-500 ease-in-out -translate-x-[120%] sm:translate-x-0"
+    >
+      <div class="flex items-center justify-between p-4">
+        <a href="#" class="flex items-center gap-1">
+          <img
+            src="../../assets/img/logo/owlix-dark.png"
+            class="w-7 hidden dark:block"
+            alt="Logo Dark"
+          />
+          <img
+            src="../../assets/img/logo/owlix-light.png"
+            class="w-7 dark:hidden block"
+            alt="Logo Light"
+          />
+          <span class="uppercase font-extrabold text-xl tracking-widest"
+            >WLIX</span
+          >
+        </a>
+        <button
+          id="buttonClose"
+          class="sm:hidden text-gray-400 hover:text-gray-w-2800 dark:hover:text-gray-300"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <hr class="border border-gray-300 dark:border-gray-700 mx-4" />
+
+      <nav
+        class="p-2 text-sm font-normal overflow-y-auto scrollbar-thin scrollbar-thumb-gray-500 scrollbar-track-transparent dark:scrollbar-thumb-gray-400 h-[calc(100%-120px)]"
+      >
+        <ul class="space-y-2">
+          <!-- Dashboard -->
+          <li>
+            <a
+              href="../dashboard.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-laptop text-sm"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Components -->
+          <li class="collapse-group expand">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-layer-group text-sm"></i>
+                <span>Components</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="accordian.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-circle-chevron-right text-sm"></i>
+                  <span>Accordian</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="alert.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-exclamation-triangle text-sm"></i>
+                  <span>Alert</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="badge.html"
+                  class="flex items-center gap-2 p-2 rounded-lg bg-blue-400 text-white dark:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-certificate text-sm"></i>
+                  <span>Badge</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="button.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-square text-sm"></i>
+                  <span>Button</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="card.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-clone text-sm"></i>
+                  <span>Card</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="dropdown.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-caret-square-down text-sm"></i>
+                  <span>Dropdown</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Forms -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-file-alt text-sm"></i>
+                <span>Forms</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../forms/basic-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-pen text-sm"></i>
+                  <span>Basic Form</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../forms/advanced-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-sliders-h text-sm"></i>
+                  <span>Advanced Form</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../forms/validation-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-check-circle text-sm"></i>
+                  <span>Form Validation</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../forms/wizard-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-magic text-sm"></i>
+                  <span>Form Wizard</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Layout -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-columns text-sm"></i>
+                <span>Layouts</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../layouts/navbar.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-bars text-sm"></i>
+                  <span>Navbar</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../layouts/sidebar.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-columns text-sm"></i>
+                  <span>Sidebar</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../layouts/footer.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-shoe-prints text-sm"></i>
+                  <span>Footer</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../layouts/grid.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-th text-sm"></i>
+                  <span>Grid System</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Tables -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-table text-sm"></i>
+                <span>Tables</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../tables/table-basic.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-th-list text-sm"></i>
+                  <span>Basic Table</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../tables/table-data.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-database text-sm"></i>
+                  <span>Data Table</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../tables/table-pagination.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-ellipsis-h text-sm"></i>
+                  <span>Pagination</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Utilities -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-tools text-sm"></i>
+                <span>Utilities</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../utilities/modal.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-window-restore text-sm"></i>
+                  <span>Modal</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../utilities/tabs.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-folder text-sm"></i>
+                  <span>Tabs</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../utilities/progress.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-spinner text-sm"></i>
+                  <span>Progress</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../utilities/toast.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-bell text-sm"></i>
+                  <span>Toast / Notification</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Pages -->
+          <li class="pt-3 ms-2">
+            <span
+              class="text-gray-500 dark:text-gray-400 text-xs font-semibold tracking-wide"
+            >
+              PAGES
+            </span>
+          </li>
+
+          <li>
+            <a
+              href="../auth/profile.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user text-sm"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/auth.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user-lock text-sm"></i>
+              <span>Auth</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/login.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-sign-in-alt text-sm"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/register.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user-plus text-sm"></i>
+              <span>Register</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/forgot-password.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-lock-open text-sm"></i>
+              <span>Forgot Password</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/reset-password.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-key text-sm"></i>
+              <span>Reset Password</span>
+            </a>
+          </li>
+
+          <!-- Error Pages -->
+          <li class="pt-3 ms-2">
+            <span
+              class="text-gray-500 dark:text-gray-400 text-xs font-semibold tracking-wide"
+            >
+              ERROR PAGES
+            </span>
+          </li>
+          <li>
+            <a
+              href="../error-404.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-exclamation-circle text-sm"></i>
+              <span>Error 404</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="sm:ml-64 p-6">
+      <!-- Navbar -->
+      <nav
+        class="flex-col md:flex-row bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl mb-6 p-3 flex justify-between"
+      >
+        <div>
+          <h6 class="text-gray-500 text-sm">Pages / Badge</h6>
+          <h2 class="font-bold text-lg">Badge</h2>
+        </div>
+
+        <div class="flex items-center gap-2 pt-4 md:pt-0">
+          <div class="relative me-4">
+            <i
+              class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+            ></i>
+
+            <input
+              type="text"
+              placeholder="Search..."
+              class="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+            />
+          </div>
+
+          <button
+            id="fullscreen-btn"
+            class="hover:text-gray-600 dark:hover:text-gray-300"
+          >
+            <i id="fullscreen-btn-icon" class="fas fa-expand transition"></i>
+          </button>
+
+          <div class="relative inline-block text-left">
+            <button
+              data-dropdown-toggle="dropdown-notif"
+              class="hover:text-gray-600 dark:hover:text-gray-300"
+            >
+              <span class="fas fa-bell"></span>
+              <span
+                class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-semibold px-1 rounded-full border border-white dark:border-gray-800"
+              >
+                3
+              </span>
+            </button>
+            <div
+              id="dropdown-notif"
+              class="dropdown-menu hidden absolute right-0 w-64 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <div
+                class="px-4 py-2 border-b border-gray-200 dark:border-gray-700"
+              >
+                <h6
+                  class="text-sm font-semibold text-gray-700 dark:text-gray-200"
+                >
+                  Notifications
+                </h6>
+              </div>
+              <ul class="max-h-60 overflow-y-auto">
+                <li>
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <div class="font-semibold">Payment received</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                      NovaTech Ltd. paid invoice INV-20251001
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <div class="font-semibold">Pending payment</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                      Brightline Agency - invoice INV-20251002
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <div class="font-semibold">Invoice overdue</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                      Cloudify Systems - invoice INV-20251004
+                    </div>
+                  </a>
+                </li>
+              </ul>
+              <div
+                class="text-center border-t border-gray-200 dark:border-gray-700 py-2 text-sm"
+              >
+                <a
+                  href="#all"
+                  class="text-blue-600 dark:text-blue-400 hover:underline"
+                  >View all</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="relative inline-block text-left">
+            <button
+              data-dropdown-toggle="dropdown-profile"
+              class="hover:text-gray-600 dark:hover:text-gray-300"
+            >
+              <span class="fas fa-user"></span>
+            </button>
+            <ul
+              id="dropdown-profile"
+              class="dropdown-menu hidden absolute right-0 w-40 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <li>
+                <a
+                  href="#profile"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <i class="fas fa-user"></i> My Profile
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#settings"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <i class="fas fa-cog"></i> Settings
+                </a>
+              </li>
+              <li>
+                <form method="POST" action="/logout">
+                  <button
+                    type="submit"
+                    class="w-full text-left block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            id="toggleSidebar"
+            class="md:hidden hover:text-gray-600 dark:hover:text-gray-300 transition"
+          >
+            <i id="toggleIcon" class="fa-solid fa-bars"></i>
+          </button>
+
+          <!-- Button -->
+          <label
+            for="theme-toggle"
+            class="relative w-9 h-5 bg-gray-800 dark:bg-white rounded-full p-2 cursor-pointer"
+          >
+            <i
+              id="theme-icon"
+              class="absolute top-0 left-0 text-sm text-white dark:text-gray-800 transition-transform duration-300 translate-x-0"
+            ></i>
+          </label>
+          <input type="checkbox" id="theme-toggle" class="sr-only" />
+        </div>
+      </nav>
+
+      <!-- Content -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+        <!-- DEFAULT BADGE -->
+        <div
+          class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-3"
+        >
+          <div class="space-y-3">
+            <h1 class="text-base font-normal uppercase">Default Badge</h1>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                >Blue</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                >Green</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+                >Red</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200"
+                >Orange</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
+                >Yellow</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200"
+                >Purple</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200"
+                >Cyan</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
+                >Gray</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-md bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200"
+                >Pink</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLS BADGE -->
+        <div
+          class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-3"
+        >
+          <div class="space-y-3">
+            <h1 class="text-base font-normal uppercase">Pills Badge</h1>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                >Blue</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                >Green</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"
+                >Red</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200"
+                >Orange</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
+                >Yellow</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200"
+                >Purple</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200"
+                >Cyan</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200"
+                >Gray</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200"
+                >Pink</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- GLASS BADGE -->
+        <div
+          class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-3"
+        >
+          <div class="space-y-3">
+            <h1 class="text-base font-normal uppercase">Glass Badge</h1>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-400 border border-blue-400/20 backdrop-blur-md"
+                >Blue</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-green-500/20 text-green-400 border border-green-400/20 backdrop-blur-md"
+                >Green</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-red-500/20 text-red-400 border border-red-400/20 backdrop-blur-md"
+                >Red</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-orange-500/20 text-orange-400 border border-orange-400/20 backdrop-blur-md"
+                >Orange</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-400/20 backdrop-blur-md"
+                >Yellow</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-purple-500/20 text-purple-400 border border-purple-400/20 backdrop-blur-md"
+                >Purple</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-400/20 backdrop-blur-md"
+                >Cyan</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-gray-500/20 text-gray-400 border border-gray-400/20 backdrop-blur-md"
+                >Gray</span
+              >
+              <span
+                class="px-2 py-1 text-xs font-semibold rounded-full bg-pink-500/20 text-pink-400 border border-pink-400/20 backdrop-blur-md"
+                >Pink</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- DISMISSABLE BADGE -->
+        <div
+          class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-3"
+        >
+          <div class="space-y-3">
+            <h1 class="text-base font-normal uppercase">Dismissable Badge</h1>
+
+            <div class="flex flex-wrap gap-2">
+              <!-- BLUE -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 transition-all duration-300"
+              >
+                Blue
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold cursor-pointer opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- GREEN -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 transition-all duration-300"
+              >
+                Green
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- RED -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 transition-all duration-300"
+              >
+                Red
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- ORANGE -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 transition-all duration-300"
+              >
+                Orange
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- YELLOW -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 transition-all duration-300"
+              >
+                Yellow
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- PURPLE -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 transition-all duration-300"
+              >
+                Purple
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- CYAN -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200 transition-all duration-300"
+              >
+                Cyan
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- GRAY -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200 transition-all duration-300"
+              >
+                Gray
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+
+              <!-- PINK -->
+              <span
+                class="badge inline-flex items-center px-2 py-1 text-xs font-semibold rounded-md bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200 transition-all duration-300"
+              >
+                Pink
+                <button
+                  type="button"
+                  class="badge-close ml-1 text-[10px] font-bold opacity-70 hover:opacity-100"
+                >
+                  &times;
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTIFICATION BADGE -->
+        <div
+          class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-3"
+        >
+          <div class="space-y-3">
+            <h1 class="text-base font-normal uppercase">Notification Badge</h1>
+
+            <div class="flex flex-wrap items-center gap-6">
+              <!-- Basic Icon with Badge -->
+              <div class="relative">
+                <button
+                  class="relative p-3 bg-gray-100 dark:bg-gray-800 rounded-full"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-6 h-6 text-gray-700 dark:text-gray-200"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0a3 3 0 01-6 0"
+                    />
+                  </svg>
+                  <span
+                    class="absolute animate-bounce duration-300 top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-white text-[10px] font-semibold"
+                    >5</span
+                  >
+                </button>
+              </div>
+
+              <!-- Avatar with Badge -->
+              <div class="relative">
+                <img
+                  src="https://i.pravatar.cc/40"
+                  class="w-10 h-10 rounded-full"
+                  alt="User"
+                />
+                <span
+                  class="absolute animate-pulse duration-300 top-0 right-0 block h-3 w-3 rounded-full bg-green-500 ring-2 ring-white dark:ring-gray-900"
+                ></span>
+              </div>
+
+              <!-- Text Button with Badge -->
+              <div class="relative">
+                <button
+                  class="px-4 py-2 bg-blue-600 text-white rounded-md relative"
+                >
+                  Messages
+                  <span
+                    class="absolute animate-bounce duration-300 -top-2 -right-2 px-1.5 py-0.5 text-[10px] font-semibold bg-red-600 text-white rounded-full"
+                    >9+</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer
+        class="border-t border-gray-300 dark:border-gray-700 my-6 p-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <img
+            src="../../assets/img/logo/owlix-dark.png"
+            class="w-7 hidden dark:block"
+            alt="Logo Dark"
+          />
+          <img
+            src="../../assets/img/logo/owlix-light.png"
+            class="w-7 dark:hidden block"
+            alt="Logo Light"
+          />
+          <span class="text-gray-500 dark:text-gray-400">
+            © 2025 Owlix. All rights reserved.</span
+          >
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl text-red-500 fab fa-instagram"></span>
+          <span class="text-xl text-blue-700 fab fa-facebook"></span>
+          <span class="text-xl text-red-700 fab fa-youtube"></span>
+        </div>
+      </footer>
+    </main>
+
+    <button
+      id="back-to-top"
+      class="fixed z-50 bottom-5 right-4 flex items-center justify-center shadow-sm shadow-blue-200 dark:shadow-gray-700 w-7 h-8 rounded-lg bg-gray-700 text-white dark:bg-gray-300 border border-gray-500 dark:border-gray-900 dark:text-black hover:bg-gray-800 hover:dark:bg-gray-200 hover:-translate-y-0.5 transition transform duration-300 opacity-0 invisible"
+    >
+      <span class="fas fa-chevron-up"></span>
+    </button>
+
+    <script src="../../assets/js/script.js"></script>
+    <!-- <script src="../../assets/apexcharts/dist/apexcharts.min.js"></script> -->
+    <!-- <script src="../../assets/js/dashboard.js"></script> -->
+  </body>
+</html>

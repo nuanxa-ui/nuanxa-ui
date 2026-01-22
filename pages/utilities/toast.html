@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../assets/img/logo/owlix-light.png"
+    />
+    <title>Owlix - Dashbard</title>
+    <link
+      rel="stylesheet"
+      href="../../assets/fontawesome-free-7.0.1-web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <script>
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      }
+
+      let current = localStorage.theme;
+      if (!current) {
+        current = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        localStorage.theme = current;
+      }
+
+      applyTheme(current);
+    </script>
+  </head>
+
+  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-50">
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-5 top-6 bottom-6 w-60 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl z-30 transform transition-transform duration-500 ease-in-out -translate-x-[120%] sm:translate-x-0"
+    >
+      <div class="flex items-center justify-between p-4">
+        <a href="#" class="flex items-center gap-1">
+          <img
+            src="../../assets/img/logo/owlix-dark.png"
+            class="w-7 hidden dark:block"
+            alt="Logo Dark"
+          />
+          <img
+            src="../../assets/img/logo/owlix-light.png"
+            class="w-7 dark:hidden block"
+            alt="Logo Light"
+          />
+          <span class="uppercase font-extrabold text-xl tracking-widest"
+            >WLIX</span
+          >
+        </a>
+        <button
+          id="buttonClose"
+          class="sm:hidden text-gray-400 hover:text-gray-w-2800 dark:hover:text-gray-300"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <hr class="border border-gray-300 dark:border-gray-700 mx-4" />
+
+      <nav
+        class="p-2 text-sm font-normal overflow-y-auto scrollbar-thin scrollbar-thumb-gray-500 scrollbar-track-transparent dark:scrollbar-thumb-gray-400 h-[calc(100%-120px)]"
+      >
+        <ul class="space-y-2">
+          <!-- Dashboard -->
+          <li>
+            <a
+              href="../dashboard.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-laptop text-sm"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Components -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-layer-group text-sm"></i>
+                <span>Components</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../components/accordian.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-circle-chevron-right text-sm"></i>
+                  <span>Accordian</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/alert.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-exclamation-triangle text-sm"></i>
+                  <span>Alert</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/badge.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-certificate text-sm"></i>
+                  <span>Badge</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/button.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-square text-sm"></i>
+                  <span>Button</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../components/card.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-clone text-sm"></i>
+                  <span>Card</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../components/dropdown.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-caret-square-down text-sm"></i>
+                  <span>Dropdown</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Forms -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-file-alt text-sm"></i>
+                <span>Forms</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../forms/basic-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-pen text-sm"></i>
+                  <span>Basic Form</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../forms/advanced-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-sliders-h text-sm"></i>
+                  <span>Advanced Form</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../forms/validation-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-check-circle text-sm"></i>
+                  <span>Form Validation</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../forms/wizard-form.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-magic text-sm"></i>
+                  <span>Form Wizard</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Layout -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-columns text-sm"></i>
+                <span>Layouts</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="navbar.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-bars text-sm"></i>
+                  <span>Navbar</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="sidebar.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-columns text-sm"></i>
+                  <span>Sidebar</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="footer.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-shoe-prints text-sm"></i>
+                  <span>Footer</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="grid.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-th text-sm"></i>
+                  <span>Grid System</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Tables -->
+          <li class="collapse-group">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-table text-sm"></i>
+                <span>Tables</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../tables/table-basic.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-th-list text-sm"></i>
+                  <span>Basic Table</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../tables/table-data.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-database text-sm"></i>
+                  <span>Data Table</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../tables/table-pagination.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-ellipsis-h text-sm"></i>
+                  <span>Pagination</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Utilities -->
+          <li class="collapse-group expand">
+            <button
+              class="collapse-toggle w-full flex justify-between items-center p-2 rounded-lg"
+            >
+              <span class="flex items-center gap-2">
+                <i class="fas fa-tools text-sm"></i>
+                <span>Utilities</span>
+              </span>
+              <i
+                class="fas fa-chevron-right collapse-arrow transform transition-transform duration-150 text-xs"
+              ></i>
+            </button>
+
+            <ul
+              class="collapse-content overflow-hidden transition-all duration-150 ease-in-out space-y-1 bg-blue-100 dark:bg-gray-600 rounded-md m-1"
+              style="max-height: 0"
+            >
+              <li class="px-2 pt-2">
+                <a
+                  href="../utilities/modal.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-window-restore text-sm"></i>
+                  <span>Modal</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../utilities/tabs.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-folder text-sm"></i>
+                  <span>Tabs</span>
+                </a>
+              </li>
+              <li class="px-2">
+                <a
+                  href="../utilities/progress.html"
+                  class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-spinner text-sm"></i>
+                  <span>Progress</span>
+                </a>
+              </li>
+              <li class="px-2 pb-2">
+                <a
+                  href="../utilities/toast.html"
+                  class="flex items-center gap-2 p-2 rounded-lg bg-blue-400 text-white dark:bg-gray-700 w-full"
+                >
+                  <i class="fas fa-bell text-sm"></i>
+                  <span>Toast / Notification</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Pages -->
+          <li class="pt-3 ms-2">
+            <span
+              class="text-gray-500 dark:text-gray-400 text-xs font-semibold tracking-wide"
+            >
+              PAGES
+            </span>
+          </li>
+
+          <li>
+            <a
+              href="../auth/profile.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user text-sm"></i>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/auth.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user-lock text-sm"></i>
+              <span>Auth</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/login.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-sign-in-alt text-sm"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/register.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user-plus text-sm"></i>
+              <span>Register</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/forgot-password.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-lock-open text-sm"></i>
+              <span>Forgot Password</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="../auth/reset-password.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-key text-sm"></i>
+              <span>Reset Password</span>
+            </a>
+          </li>
+
+          <!-- Error Pages -->
+          <li class="pt-3 ms-2">
+            <span
+              class="text-gray-500 dark:text-gray-400 text-xs font-semibold tracking-wide"
+            >
+              ERROR PAGES
+            </span>
+          </li>
+          <li>
+            <a
+              href="../error-404.html"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-exclamation-circle text-sm"></i>
+              <span>Error 404</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="sm:ml-64 p-6">
+      <!-- Navbar -->
+      <nav
+        class="flex-col md:flex-row bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl mb-6 p-3 flex justify-between"
+      >
+        <div>
+          <h6 class="text-gray-500 text-sm">Pages / Toast</h6>
+          <h2 class="font-bold text-lg">Toast</h2>
+        </div>
+
+        <div class="flex items-center gap-2 pt-4 md:pt-0">
+          <div class="relative me-4">
+            <i
+              class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+            ></i>
+
+            <input
+              type="text"
+              placeholder="Search..."
+              class="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+            />
+          </div>
+
+          <button id="fullscreen-btn" class="hover: dark:hover:text-gray-300">
+            <i id="fullscreen-btn-icon" class="fas fa-expand transition"></i>
+          </button>
+
+          <!-- DROPDOWN NOTIFICATION -->
+          <div class="relative inline-block text-left">
+            <!-- Button trigger -->
+            <button
+              data-dropdown-toggle="dropdown-notif"
+              class="hover: dark:hover:text-gray-300"
+            >
+              <span class="fas fa-bell"></span>
+              <span
+                class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-semibold px-1 rounded-full border border-white dark:border-gray-800"
+              >
+                3
+              </span>
+            </button>
+            <!-- Dropdown menu -->
+            <div
+              id="dropdown-notif"
+              class="dropdown-menu hidden absolute right-0 w-64 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <div
+                class="px-4 py-2 border-b border-gray-200 dark:border-gray-700"
+              >
+                <h6
+                  class="text-sm font-semibold text-gray-700 dark:text-gray-200"
+                >
+                  Notifications
+                </h6>
+              </div>
+              <div class="max-h-60 overflow-y-auto">
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <div class="font-semibold">Payment received</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    NovaTech Ltd. paid invoice INV-20251001
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <div class="font-semibold">Pending payment</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    Brightline Agency - invoice INV-20251002
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <div class="font-semibold">Invoice overdue</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    Cloudify Systems - invoice INV-20251004
+                  </div>
+                </a>
+              </div>
+              <div
+                class="text-center border-t border-gray-200 dark:border-gray-700 py-2 text-sm"
+              >
+                <a
+                  href="#all"
+                  class="text-blue-600 dark:text-blue-400 hover:underline"
+                  >View all</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- DROPDOWN PROFILE -->
+          <div class="relative inline-block text-left">
+            <!-- button triger -->
+            <button
+              data-dropdown-toggle="dropdown-profile"
+              class="hover: dark:hover:text-gray-300"
+            >
+              <span class="fas fa-user"></span>
+            </button>
+            <!-- Dropdown profile -->
+            <div
+              id="dropdown-profile"
+              class="dropdown-menu hidden absolute right-0 w-40 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <a
+                href="#profile"
+                class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+              >
+                <i class="fas fa-user"></i> My Profile
+              </a>
+              <a
+                href="#settings"
+                class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+              >
+                <i class="fas fa-cog"></i> Settings
+              </a>
+              <form method="POST" action="/logout">
+                <button
+                  type="submit"
+                  class="w-full text-left block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <button
+            id="toggleSidebar"
+            class="md:hidden hover: dark:hover:text-gray-300 transition"
+          >
+            <i id="toggleIcon" class="fa-solid fa-bars"></i>
+          </button>
+
+          <!-- Button -->
+          <label
+            for="theme-toggle"
+            class="relative w-9 h-5 bg-gray-800 dark:bg-white rounded-full p-2 cursor-pointer"
+          >
+            <i
+              id="theme-icon"
+              class="absolute top-0 left-0 text-sm text-white dark:text-gray-800 transition-transform duration-100 translate-x-0"
+            ></i>
+          </label>
+          <input type="checkbox" id="theme-toggle" class="sr-only" />
+        </div>
+      </nav>
+
+      <!-- Content -->
+      <div class="grid grid-cols-1 gap-y-5">
+        <!-- DEFAULT TOASTS -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+          <!-- Default Toast Top Left -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Default Toast Top Left
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Success!',
+              type: 'success',
+              position: 'top-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Error!',
+              type: 'error',
+              position: 'top-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Warning!',
+              type: 'warning',
+              position: 'top-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Info!',
+              type: 'info',
+              position: 'top-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-top-left"
+            class="fixed top-4 left-4 z-50 flex flex-col gap-3"
+          ></div>
+
+          <!-- Default Toast Top Right -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Default Toast Top Right
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Success!',
+              type: 'success',
+              position: 'top-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Error!',
+              type: 'error',
+              position: 'top-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Warning!',
+              type: 'warning',
+              position: 'top-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Info!',
+              type: 'info',
+              position: 'top-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-top-right"
+            class="fixed top-4 right-4 z-50 flex flex-col gap-3"
+          ></div>
+
+          <!-- Default Toast Bottom Left -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Default Toast Bottom Left
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Success!',
+              type: 'success',
+              position: 'bottom-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Error!',
+              type: 'error',
+              position: 'bottom-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Warning!',
+              type: 'warning',
+              position: 'bottom-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Info!',
+              type: 'info',
+              position: 'bottom-left'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-bottom-left"
+            class="fixed bottom-4 left-4 z-50 flex flex-col gap-3"
+          ></div>
+
+          <!-- Default Toast Bottom Right -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Default Toast Bottom Right
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Success!',
+              type: 'success',
+              position: 'bottom-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Error!',
+              type: 'error',
+              position: 'bottom-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Warning!',
+              type: 'warning',
+              position: 'bottom-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Info!',
+              type: 'info',
+              position: 'bottom-right'
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-bottom-right"
+            class="fixed bottom-4 right-4 z-50 flex flex-col gap-3"
+          ></div>
+        </section>
+
+        <!-- TOAST WITH ICON -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+          <!-- Toast Top Left with Icon -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Toast Top Left With Icon
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Success!',
+              type: 'success',
+              position: 'top-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Error!',
+              type: 'error',
+              position: 'top-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Warning!',
+              type: 'warning',
+              position: 'top-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Left Info!',
+              type: 'info',
+              position: 'top-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-top-left"
+            class="fixed top-4 left-4 z-50 flex flex-col gap-3"
+          ></div>
+
+          <!-- Toast Top Right with Icon -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Toast Top Right With Icon
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Success!',
+              type: 'success',
+              position: 'top-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Error!',
+              type: 'error',
+              position: 'top-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Warning!',
+              type: 'warning',
+              position: 'top-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Top Right Info!',
+              type: 'info',
+              position: 'top-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-top-right"
+            class="fixed top-4 right-4 z-50 flex flex-col gap-3"
+          ></div>
+
+          <!-- Toast Bottom Left with Icon -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Toast Bottom Left With Icon
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Success!',
+              type: 'success',
+              position: 'bottom-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Error!',
+              type: 'error',
+              position: 'bottom-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Warning!',
+              type: 'warning',
+              position: 'bottom-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Left Info!',
+              type: 'info',
+              position: 'bottom-left',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-bottom-left"
+            class="fixed bottom-4 left-4 z-50 flex flex-col gap-3"
+          ></div>
+
+          <!-- Toast Bottom Right with Icon -->
+          <div
+            class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 rounded-2xl p-4"
+          >
+            <h3 class="text-base font-normal uppercase mb-4">
+              Toast Bottom Right With Icon
+            </h3>
+            <div class="gap-5">
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Success!',
+              type: 'success',
+              position: 'bottom-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Success
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Error!',
+              type: 'error',
+              position: 'bottom-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Error
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Warning!',
+              type: 'warning',
+              position: 'bottom-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Warning
+              </button>
+              <button
+                onclick="showToast
+            ({
+              message: 'Toast Bottom Right Info!',
+              type: 'info',
+              position: 'bottom-right',
+              icon: true
+            })"
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg"
+              >
+                Toast Info
+              </button>
+            </div>
+          </div>
+          <div
+            id="toast-container-bottom-right"
+            class="fixed bottom-4 right-4 z-50 flex flex-col gap-3"
+          ></div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer
+        class="border-t border-gray-300 dark:border-gray-700 my-6 p-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <img
+            src="../../assets/img/logo/owlix-dark.png"
+            class="w-7 hidden dark:block"
+            alt="Logo Dark"
+          />
+          <img
+            src="../../assets/img/logo/owlix-light.png"
+            class="w-7 dark:hidden block"
+            alt="Logo Light"
+          />
+          <span class="text-gray-500 dark:text-gray-400">
+            © 2025 Owlix. All rights reserved.</span
+          >
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl text-red-500 fab fa-instagram"></span>
+          <span class="text-xl text-blue-700 fab fa-facebook"></span>
+          <span class="text-xl text-red-700 fab fa-youtube"></span>
+        </div>
+      </footer>
+    </main>
+
+    <button
+      id="back-to-top"
+      class="fixed z-50 bottom-5 right-4 flex items-center justify-center shadow-sm shadow-blue-200 dark:shadow-gray-700 w-7 h-8 rounded-lg bg-gray-700 text-white dark:bg-gray-300 border border-gray-500 dark:border-gray-900 dark:text-black hover:bg-gray-800 hover:dark:bg-gray-200 hover:-translate-y-0.5 transition transform duration-100 opacity-0 invisible"
+    >
+      <span class="fas fa-chevron-up"></span>
+    </button>
+
+    <script src="../../assets/js/script.js"></script>
+  </body>
+</html>

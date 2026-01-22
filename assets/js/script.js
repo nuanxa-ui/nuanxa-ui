@@ -205,6 +205,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (e) => {
     const modals = document.querySelectorAll("[id^='modal-']");
     modals.forEach((modal) => {
+      if (modal.hasAttribute("data-modal-static")) return;
+
       const content = modal.querySelector("[data-modal-content]");
       if (!modal.classList.contains("hidden") && e.target === modal) {
         closeModal(modal);
@@ -215,9 +217,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Tutup modal dengan tombol ESC
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      document
-        .querySelectorAll("[id^='modal-']")
-        .forEach((modal) => closeModal(modal));
+      document.querySelectorAll("[id^='modal-']").forEach((modal) => {
+        if (modal.hasAttribute("data-modal-static")) return;
+        closeModal(modal);
+      });
     }
   });
 
@@ -404,15 +407,177 @@ document.addEventListener("DOMContentLoaded", () => {
   // BADGE TOGGLE DISMISSABLE
   // =====================================
   document.addEventListener("click", (e) => {
-    if (e.target.matches("button")) {
-      const badge = e.target.closest("span");
-      badge.classList.add(
-        "opacity-0",
-        "scale-90",
-        "transition",
-        "duration-200"
-      );
-      setTimeout(() => badge.remove(), 200);
+    if (e.target.matches(".badge-close")) {
+      const badge = e.target.closest(".badge");
+      badge.classList.add("opacity-0", "scale-95");
+
+      setTimeout(() => badge.remove(), 300);
     }
   });
+
+  // =====================================
+  // ALERT TOGGLE DISMISSABLE
+  // =====================================
+  document.addEventListener("click", function (e) {
+    if (e.target.closest(".alert-close")) {
+      const alert = e.target.closest(".alert");
+      alert.classList.add("opacity-0", "scale-95");
+
+      setTimeout(() => alert.remove(), 300);
+    }
+  });
+
+  // =====================================
+  // PASSWORD TOGGLE VISIBILITY
+  // =====================================
+  document.querySelectorAll('[data-toggle="password"]').forEach((toggle) => {
+    toggle.onclick = () => {
+      const input = document.getElementById(toggle.dataset.target);
+      const isPassword = input.type === "password";
+      input.type = isPassword ? "text" : "password";
+      toggle.classList.toggle("fa-eye-slash");
+      toggle.classList.toggle("fa-eye");
+    };
+  });
+
+  // Ambil semua tombol yang memiliki class 'mobile-toggle'
+  const toggleButtons = document.querySelectorAll(".mobile-toggle");
+
+  toggleButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      // 1. Cari menu tujuan berdasarkan ID yang ada di data-target
+      const targetId = button.getAttribute("data-target");
+      const targetMenu = document.getElementById(targetId);
+
+      // 2. Cari icon di dalam tombol yang diklik
+      const icon = button.querySelector("i");
+
+      if (targetMenu) {
+        const isClosed = targetMenu.classList.contains("translate-x-full");
+
+        if (isClosed) {
+          // BUKA MENU
+          targetMenu.classList.remove("translate-x-full");
+          targetMenu.classList.add("translate-x-0");
+
+          // Ganti Icon
+          if (icon) {
+            icon.classList.replace("fa-bars", "fa-bars-staggered");
+          }
+        } else {
+          // TUTUP MENU
+          targetMenu.classList.remove("translate-x-0");
+          targetMenu.classList.add("translate-x-full");
+
+          // Kembalikan Icon
+          if (icon) {
+            icon.classList.replace("fa-bars-staggered", "fa-bars");
+          }
+        }
+      }
+    });
+
+    // Fitur: Tutup menu jika ada aktivitas scroll
+    window.addEventListener("scroll", () => {
+      toggleButtons.forEach((button) => {
+        const targetId = button.getAttribute("data-target");
+        const targetMenu = document.getElementById(targetId);
+        const icon = button.querySelector("i");
+
+        // Jika menu sedang TIDAK memiliki class 'translate-x-full' (berarti sedang terbuka)
+        if (targetMenu && !targetMenu.classList.contains("translate-x-full")) {
+          // Kembalikan ke posisi tertutup
+          targetMenu.classList.remove("translate-x-0");
+          targetMenu.classList.add("translate-x-full");
+
+          // Kembalikan icon ke semula
+          if (icon) {
+            icon.classList.replace("fa-bars-staggered", "fa-bars");
+          }
+        }
+      });
+    });
+  });
+
+  // =====================================
+  // 🍞 TOAST NOTIFICATION
+  // =====================================
+  function showToast(options) {
+    const {
+      message = "This is a toast message",
+      type = "info",
+      duration = 3000,
+      position = "top-left",
+      icon = false,
+    } = options;
+    {
+      const container = document.getElementById(`toast-container-${position}`);
+      if (!container) return;
+
+      const toast = document.createElement("div");
+
+      const typeClasses = {
+        success: "bg-green-500",
+        error: "bg-red-500",
+        warning: "bg-yellow-400 text-gray-900",
+        info: "bg-blue-500",
+      };
+
+      const slideClass = position.includes("right")
+        ? "translate-x-6"
+        : "-translate-x-6";
+
+      toast.className = `
+    ${typeClasses[type] || typeClasses.info}
+    px-4 py-3 rounded-lg shadow-lg
+    flex items-center justify-between gap-3
+    text-sm font-medium
+    transform transition-all duration-300
+    opacity-0 ${slideClass}
+    min-w-[220px]
+  `;
+
+      toast.innerHTML = `
+  <span class="flex items-center gap-2">
+    ${
+      icon === true
+        ? `<i class="fas ${
+            type === "success"
+              ? "fa-circle-check"
+              : type === "error"
+              ? "fa-circle-xmark"
+              : type === "warning"
+              ? "fa-triangle-exclamation"
+              : "fa-circle-info"
+          }"></i>`
+        : ""
+    }
+    ${message}
+  </span>
+  <button class="font-bold text-lg leading-none">
+    <i class="fas fa-xmark text-xs"></i>
+  </button>
+`;
+
+      container.appendChild(toast);
+
+      // Animate in
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", slideClass);
+      });
+
+      // Close button
+      toast.querySelector("button").onclick = () => removeToast();
+
+      // Auto close
+      const timer = setTimeout(removeToast, duration);
+
+      function removeToast() {
+        clearTimeout(timer);
+        toast.classList.add("opacity-0", slideClass);
+        setTimeout(() => toast.remove(), 300);
+      }
+    }
+  }
+  window.showToast = showToast;
 });

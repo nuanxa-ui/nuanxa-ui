@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="../../../assets/img/logo/owlix-light.png"
+    />
+    <title>Owlix - Dashbard</title>
+    <link
+      rel="stylesheet"
+      href="../../../assets/fontawesome-free-7.0.1-web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../../assets/css/style.css" />
+    <script>
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      }
+
+      let current = localStorage.theme;
+      if (!current) {
+        current = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        localStorage.theme = current;
+      }
+
+      applyTheme(current);
+    </script>
+  </head>
+
+  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-50">
+    <!-- Sidebar -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 w-64 bg-white dark:bg-gray-800 border-r border-gray-300 dark:border-gray-700 shadow-md shadow-blue-200 dark:shadow-gray-700 z-30 transform transition-transform duration-500 ease-in-out -translate-x-[120%] sm:translate-x-0"
+    >
+      <div class="flex items-center justify-between p-4">
+        <a href="#" class="flex items-center gap-1">
+          <img
+            src="../../../assets/img/logo/owlix-dark.png"
+            class="w-7 hidden dark:block"
+            alt="Logo Dark"
+          />
+          <img
+            src="../../../assets/img/logo/owlix-light.png"
+            class="w-7 dark:hidden block"
+            alt="Logo Light"
+          />
+          <span class="uppercase font-extrabold text-xl tracking-widest"
+            >WLIX</span
+          >
+        </a>
+        <button
+          id="buttonClose"
+          class="sm:hidden text-gray-400 hover:text-gray-w-2800 dark:hover:text-gray-300"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <hr class="border border-gray-300 dark:border-gray-700 mx-4" />
+
+      <nav
+        class="p-2 text-sm font-normal overflow-y-auto scrollbar-thin scrollbar-thumb-gray-500 scrollbar-track-transparent dark:scrollbar-thumb-gray-400 h-[calc(100%-120px)]"
+      >
+        <ul class="space-y-2">
+          <!-- Dashboard -->
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-laptop text-sm"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <!-- AUTH -->
+          <li class="pt-3 ms-2">
+            <span
+              class="text-gray-500 dark:text-gray-400 text-xs font-semibold tracking-wide"
+            >
+              AUTH
+            </span>
+          </li>
+
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-sign-in-alt text-sm"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-user-plus text-sm"></i>
+              <span>Register</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-200 dark:hover:bg-gray-700 w-full"
+            >
+              <i class="fas fa-lock-open text-sm"></i>
+              <span>Forgot Password</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="sm:ml-64">
+      <!-- Navbar -->
+      <nav
+        class="flex-col md:flex-row bg-white dark:bg-gray-800 border-b border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700 py-2 px-4 flex justify-between"
+      >
+        <div>
+          <h6 class="text-gray-500 text-sm">Pages / Sidebar</h6>
+          <h2 class="font-bold text-lg">Sidebar</h2>
+        </div>
+
+        <div class="flex items-center gap-2 pt-4 md:pt-0">
+          <div class="relative me-4">
+            <i
+              class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+            ></i>
+
+            <input
+              type="text"
+              placeholder="Search..."
+              class="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-200 focus:border-blue-200"
+            />
+          </div>
+
+          <button id="fullscreen-btn" class="hover: dark:hover:text-gray-300">
+            <i id="fullscreen-btn-icon" class="fas fa-expand transition"></i>
+          </button>
+
+          <!-- DROPDOWN NOTIFICATION -->
+          <div class="relative inline-block text-left">
+            <!-- Button trigger -->
+            <button
+              data-dropdown-toggle="dropdown-notif"
+              class="hover: dark:hover:text-gray-300"
+            >
+              <span class="fas fa-bell"></span>
+              <span
+                class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-semibold px-1 rounded-full border border-white dark:border-gray-800"
+              >
+                3
+              </span>
+            </button>
+            <!-- Dropdown menu -->
+            <div
+              id="dropdown-notif"
+              class="dropdown-menu hidden absolute right-0 w-64 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <div
+                class="px-4 py-2 border-b border-gray-200 dark:border-gray-700"
+              >
+                <h6
+                  class="text-sm font-semibold text-gray-700 dark:text-gray-200"
+                >
+                  Notifications
+                </h6>
+              </div>
+              <div class="max-h-60 overflow-y-auto">
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <div class="font-semibold">Payment received</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    NovaTech Ltd. paid invoice INV-20251001
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <div class="font-semibold">Pending payment</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    Brightline Agency - invoice INV-20251002
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <div class="font-semibold">Invoice overdue</div>
+                  <div class="text-xs text-gray-500 dark:text-gray-400">
+                    Cloudify Systems - invoice INV-20251004
+                  </div>
+                </a>
+              </div>
+              <div
+                class="text-center border-t border-gray-200 dark:border-gray-700 py-2 text-sm"
+              >
+                <a
+                  href="#all"
+                  class="text-blue-600 dark:text-blue-400 hover:underline"
+                  >View all</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- DROPDOWN PROFILE -->
+          <div class="relative inline-block text-left">
+            <!-- button triger -->
+            <button
+              data-dropdown-toggle="dropdown-profile"
+              class="hover: dark:hover:text-gray-300"
+            >
+              <span class="fas fa-user"></span>
+            </button>
+            <!-- Dropdown profile -->
+            <div
+              id="dropdown-profile"
+              class="dropdown-menu hidden absolute right-0 w-40 bg-white dark:bg-gray-800 rounded-md border border-gray-300 dark:border-gray-700 shadow-lg z-20"
+            >
+              <a
+                href="#profile"
+                class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+              >
+                <i class="fas fa-user"></i> My Profile
+              </a>
+              <a
+                href="#settings"
+                class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+              >
+                <i class="fas fa-cog"></i> Settings
+              </a>
+              <form method="POST" action="/logout">
+                <button
+                  type="submit"
+                  class="w-full text-left block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
+                  <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <button
+            id="toggleSidebar"
+            class="md:hidden hover: dark:hover:text-gray-300 transition"
+          >
+            <i id="toggleIcon" class="fa-solid fa-bars"></i>
+          </button>
+
+          <!-- Button -->
+          <label
+            for="theme-toggle"
+            class="relative w-9 h-5 bg-gray-800 dark:bg-white rounded-full p-2 cursor-pointer"
+          >
+            <i
+              id="theme-icon"
+              class="absolute top-0 left-0 text-sm text-white dark:text-gray-800 transition-transform duration-100 translate-x-0"
+            ></i>
+          </label>
+          <input type="checkbox" id="theme-toggle" class="sr-only" />
+        </div>
+      </nav>
+      <div class="p-6">
+        <div
+          class="p-4 border-2 border-dashed rounded-xl border-gray-300 dark:border-gray-700"
+        >
+          <div class="grid grid-cols-3 gap-4 mb-4">
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700 mb-4"
+          >
+            <p class="text-fg-disabled">
+              <svg
+                class="w-5 h-5"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 12h14m-7 7V5"
+                />
+              </svg>
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+          </div>
+          <div
+            class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700 mb-4"
+          >
+            <p class="text-fg-disabled">
+              <svg
+                class="w-5 h-5"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 12h14m-7 7V5"
+                />
+              </svg>
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+            <div
+              class="flex items-center justify-center h-24 rounded-xl bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 shadow-sm shadow-blue-200 dark:shadow-gray-700"
+            >
+              <p class="text-fg-disabled">
+                <svg
+                  class="w-5 h-5"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 12h14m-7 7V5"
+                  />
+                </svg>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../../../assets/js/script.js"></script>
+  </body>
+</html>
