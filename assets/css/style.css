@@ -156,7 +156,7 @@ html,
   -o-tab-size: 4;
      tab-size: 4;
   /* 3 */
-  font-family: Poppins, ui-sans-serif, system-ui;
+  font-family: Family, inter, ui-sans-serif, system-ui;
   /* 4 */
   font-feature-settings: normal;
   /* 5 */
@@ -758,6 +758,7 @@ select{
 
 html {
   font-family: "family", ui-sans-serif, system-ui, sans-serif;
+  font-family: "inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 .\!container{
@@ -1639,12 +1640,12 @@ html {
   gap: 1.5rem;
 }
 
-.gap-y-6{
-  row-gap: 1.5rem;
-}
-
 .gap-y-5{
   row-gap: 1.25rem;
+}
+
+.gap-y-6{
+  row-gap: 1.5rem;
 }
 
 .space-x-2 > :not([hidden]) ~ :not([hidden]){
@@ -1699,12 +1700,6 @@ html {
   --tw-space-y-reverse: 0;
   margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
   margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
-}
-
-.space-x-5 > :not([hidden]) ~ :not([hidden]){
-  --tw-space-x-reverse: 0;
-  margin-right: calc(1.25rem * var(--tw-space-x-reverse));
-  margin-left: calc(1.25rem * calc(1 - var(--tw-space-x-reverse)));
 }
 
 .divide-y > :not([hidden]) ~ :not([hidden]){
@@ -1806,10 +1801,6 @@ html {
 
 .border-b{
   border-bottom-width: 1px;
-}
-
-.border-b-2{
-  border-bottom-width: 2px;
 }
 
 .border-l{
@@ -2298,11 +2289,6 @@ html {
   padding: 2rem;
 }
 
-.px-0{
-  padding-left: 0px;
-  padding-right: 0px;
-}
-
 .px-1{
   padding-left: 0.25rem;
   padding-right: 0.25rem;
@@ -2460,7 +2446,7 @@ html {
 }
 
 .font-sans{
-  font-family: Poppins, ui-sans-serif, system-ui;
+  font-family: Family, inter, ui-sans-serif, system-ui;
 }
 
 .text-2xl{
@@ -2772,14 +2758,6 @@ html {
 .placeholder-gray-400::placeholder{
   --tw-placeholder-opacity: 1;
   color: rgb(156 163 175 / var(--tw-placeholder-opacity, 1));
-}
-
-.placeholder-transparent::-moz-placeholder{
-  color: transparent;
-}
-
-.placeholder-transparent::placeholder{
-  color: transparent;
 }
 
 .opacity-0{
@@ -3147,19 +3125,6 @@ html {
   line-height: 1.5rem;
 }
 
-.peer:valid ~ .peer-valid\:-top-3{
-  top: -0.75rem;
-}
-
-.peer:valid ~ .peer-valid\:block{
-  display: block;
-}
-
-.peer:valid ~ .peer-valid\:text-sm{
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-
 .peer:focus ~ .peer-focus\:-top-3{
   top: -0.75rem;
 }
@@ -3172,18 +3137,9 @@ html {
   left: 0.5rem;
 }
 
-.peer:focus ~ .peer-focus\:block{
-  display: block;
-}
-
 .peer:focus ~ .peer-focus\:text-sm{
   font-size: 0.875rem;
   line-height: 1.25rem;
-}
-
-.peer:focus ~ .peer-focus\:text-blue-500{
-  --tw-text-opacity: 1;
-  color: rgb(59 130 246 / var(--tw-text-opacity, 1));
 }
 
 .peer:not(:-moz-placeholder-shown) ~ .peer-\[\&\:not\(\:-moz-placeholder-shown\)\]\:-top-3{
